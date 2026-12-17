@@ -37,7 +37,7 @@ const WGU_INFO={
 "Kathryn Peterson":{email:"kathryn.peterson@wgu.edu",role:"PR and Communications Manager for Craft at WGU — anything to promote externally"},
 "Suruchi Maini":{email:"suruchi.maini@wgu.edu",role:"Procurement sourcing"},
 "Keegan Poole":{email:"keegan.poole@wgu.edu",role:"Procurement sourcing"},
-"Jen Pitzer":{email:"jennifer.pitzer@wgu.edu",role:""},"Seth Sneddon":{email:"seth.sneddon@wgu.edu",role:""},
+"Seth Sneddon":{email:"seth.sneddon@wgu.edu",role:""},
 "Tom Elegante":{email:"tom.elegante@wgu.edu",role:""},
 "Terrance Hopson":{email:"terrance.hopson@wgu.edu",role:""},
 "Jonathan Locklear":{email:"jonathan.locklear@wgu.edu",role:"Closing out purchase orders"},
@@ -67,7 +67,6 @@ const TREE={
   8:{name:"Kathryn Peterson",title:"PR and Communications Manager",dept:"WGU",loc:"SLC Office",tz:"MT",flags:{wgu:true},children:[]},
   219:{name:"Suruchi Maini",title:"Senior Sourcing Specialist, Procurement",dept:"WGU",loc:"SLC Office",tz:"MT",flags:{wgu:true},children:[]},
   220:{name:"Keegan Poole",title:"Sourcing Specialist, Procurement",dept:"WGU",loc:"SLC Office",tz:"MT",flags:{wgu:true},children:[]},
-  200:{name:"Jen Pitzer",title:"Staff IT Security Analyst",dept:"WGU",loc:"Phoenix Office",tz:"MT",flags:{wgu:true},children:[]},
   226:{name:"Seth Sneddon",title:"Senior IT Security Analyst",dept:"WGU",loc:"SLC Office",tz:"MT",flags:{wgu:true},children:[]},
   203:{name:"Tom Elegante",title:"Director, Security Operations",dept:"WGU",loc:"SLC Office",tz:"MT",flags:{wgu:true},children:[]},
   204:{name:"Terrance Hopson",title:"Regional VP, Regional Operations",dept:"WGU",loc:"Remote",tz:"CT",flags:{wgu:true},children:[]},
@@ -161,7 +160,7 @@ const byId=Object.fromEntries(employees.map(e=>[e.id,e]));
 const byName=Object.fromEntries(employees.map(e=>[e.name,e]));
 Object.entries(TREE).forEach(([parentId,node])=>{node.children.forEach(childId=>{const child=byId[String(childId)];if(child)child.manager=node.name;});});
 employees.forEach(e=>{if(e.group)e.title=`Group · ${e.reports.length} members`;});
-const wguMembers=[2,3,4,5,6,7,8,219,220,200,226,203,204,205,206,207,208,209,210,211,212,213,158,159,214].map(id=>byId[String(id)]);
+const wguMembers=[2,3,4,5,6,7,8,219,220,226,203,204,205,206,207,208,209,210,211,212,213,158,159,214].map(id=>byId[String(id)]);
 const WGU_PARTNERS=[
   {label:"Advancement",ids:[2]},
   {label:"People & Talent",ids:[3,4]},
@@ -175,7 +174,7 @@ const WGU_CONTACTS=[
   {label:"Legal",ids:[158,159]},
   {label:"Finance & Accounting",ids:[207,209,213]},
   {label:"Procurement",ids:[219,220,205,206,210,212]},
-  {label:"Security & IT",ids:[200,226,203,208]},
+  {label:"Security & IT",ids:[226,203,208]},
 ];
 const WGU_GROUPS=[...WGU_PARTNERS,...WGU_CONTACTS];
 const craftRoot=byId["10"];
